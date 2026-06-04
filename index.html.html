@@ -1,0 +1,1024 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Looms of Love — Handmade Crochet</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Jost:wght@300;400;500&family=Dancing+Script:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --cream:#fdf8f2;--blush:#f2c4ce;--blush-deep:#e8a0b0;--sage:#b8c9b0;
+  --sage-deep:#8faa86;--beige:#e8ddd0;--beige-deep:#d4c4b0;
+  --brown:#8b6f5e;--text:#5a4a42;--text-light:#9a8880;--white:#fffdfb;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{font-family:'Jost',sans-serif;background:var(--cream);color:var(--text);overflow-x:hidden;}
+::-webkit-scrollbar{width:5px;}
+::-webkit-scrollbar-thumb{background:var(--blush-deep);border-radius:3px;}
+
+/* ── NAV ── */
+nav{
+  position:fixed;top:0;width:100%;z-index:200;
+  padding:14px 48px;display:flex;justify-content:space-between;align-items:center;
+  background:rgba(253,248,242,0.94);backdrop-filter:blur(14px);
+  border-bottom:1px solid rgba(232,221,208,0.5);
+  transition:box-shadow .3s;
+}
+.nav-brand{display:flex;align-items:center;gap:14px;text-decoration:none;}
+.nav-logo-img{
+  width:48px;height:48px;border-radius:50%;object-fit:cover;
+  border:2px solid var(--blush);
+  display:flex;align-items:center;justify-content:center;
+  overflow:hidden;background:var(--beige);font-size:1.4rem;
+  cursor:pointer;transition:transform .3s;
+}
+.nav-logo-img:hover{transform:scale(1.08);}
+.nav-logo-img img{width:100%;height:100%;object-fit:cover;}
+.nav-logo-text{font-family:'Dancing Script',cursive;font-size:1.7rem;color:var(--brown);}
+.nav-links{display:flex;gap:30px;list-style:none;}
+.nav-links a{
+  font-size:.75rem;letter-spacing:2px;text-transform:uppercase;
+  color:var(--text);text-decoration:none;font-weight:500;
+  position:relative;transition:color .3s;
+}
+.nav-links a::after{
+  content:'';position:absolute;bottom:-3px;left:0;
+  width:0;height:1px;background:var(--blush-deep);transition:width .3s;
+}
+.nav-links a:hover{color:var(--blush-deep);}
+.nav-links a:hover::after{width:100%;}
+.nav-wa{
+  background:linear-gradient(135deg,#25d366,#128c7e);
+  color:white!important;padding:10px 22px;border-radius:100px;
+  font-weight:500!important;display:flex;align-items:center;gap:7px;
+}
+.nav-wa:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(37,211,102,.3);}
+.nav-wa::after{display:none!important;}
+.hamburger{display:none;flex-direction:column;cursor:pointer;gap:5px;}
+.hamburger span{width:24px;height:2px;background:var(--brown);border-radius:2px;transition:all .3s;}
+.mobile-menu{
+  display:none;position:fixed;top:76px;left:0;right:0;
+  background:rgba(253,248,242,.98);backdrop-filter:blur(20px);
+  padding:20px 28px;z-index:190;border-bottom:1px solid var(--beige);
+  flex-direction:column;gap:16px;
+}
+.mobile-menu.open{display:flex;}
+.mobile-menu a{
+  font-size:.8rem;letter-spacing:2px;text-transform:uppercase;
+  color:var(--text);text-decoration:none;font-weight:500;
+  padding:10px 0;border-bottom:1px solid var(--beige);
+}
+
+/* ── LOGO UPLOAD MODAL ── */
+.logo-upload-hint{
+  position:absolute;bottom:-6px;right:-6px;
+  width:20px;height:20px;background:var(--blush-deep);
+  border-radius:50%;display:flex;align-items:center;justify-content:center;
+  font-size:.65rem;color:white;cursor:pointer;border:2px solid white;
+}
+.logo-wrap{position:relative;}
+
+/* ── HERO ── */
+.hero{
+  min-height:100vh;display:flex;align-items:center;justify-content:center;
+  position:relative;overflow:hidden;padding:120px 48px 80px;
+  background:linear-gradient(135deg,#fdf8f2 0%,#fdf0f4 45%,#f0f5ed 100%);
+}
+.hero-bg{
+  position:absolute;inset:0;
+  background:
+    radial-gradient(ellipse 60% 50% at 15% 30%,rgba(242,196,206,.25),transparent),
+    radial-gradient(ellipse 50% 60% at 85% 70%,rgba(184,201,176,.2),transparent);
+}
+.florets{position:absolute;inset:0;pointer-events:none;}
+.floret{position:absolute;font-size:2rem;opacity:.12;animation:floatUp 7s ease-in-out infinite;}
+.floret:nth-child(1){top:10%;left:7%;animation-delay:0s;font-size:2.4rem;}
+.floret:nth-child(2){top:18%;right:9%;animation-delay:1.2s;font-size:1.6rem;}
+.floret:nth-child(3){bottom:22%;left:12%;animation-delay:2.1s;font-size:1.3rem;}
+.floret:nth-child(4){bottom:12%;right:7%;animation-delay:.6s;font-size:2.2rem;}
+.floret:nth-child(5){top:50%;left:2%;animation-delay:1.8s;font-size:1.1rem;}
+.floret:nth-child(6){top:38%;right:2%;animation-delay:2.8s;font-size:1.5rem;}
+@keyframes floatUp{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-16px) rotate(8deg)}}
+.hero-content{text-align:center;max-width:800px;z-index:1;animation:fadeUp .9s ease both;}
+@keyframes fadeUp{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:translateY(0)}}
+
+/* ── HERO LOGO ── */
+.hero-logo-wrap{
+  width:110px;height:110px;border-radius:50%;
+  border:3px solid var(--blush);margin:0 auto 28px;
+  overflow:hidden;background:var(--beige);
+  display:flex;align-items:center;justify-content:center;font-size:3.5rem;
+  box-shadow:0 12px 40px rgba(232,160,176,.3);
+  cursor:pointer;transition:transform .3s;position:relative;
+}
+.hero-logo-wrap:hover{transform:scale(1.04);}
+.hero-logo-wrap img{width:100%;height:100%;object-fit:cover;}
+.hero-logo-wrap .upload-overlay{
+  position:absolute;inset:0;background:rgba(139,111,94,.5);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  opacity:0;transition:opacity .3s;color:white;font-size:.65rem;
+  letter-spacing:1.5px;text-transform:uppercase;gap:6px;
+}
+.hero-logo-wrap:hover .upload-overlay{opacity:1;}
+.hero-tag{
+  display:inline-block;font-size:.7rem;letter-spacing:3px;text-transform:uppercase;
+  color:var(--sage-deep);padding:7px 18px;border:1px solid var(--sage);
+  border-radius:100px;margin-bottom:22px;animation:fadeUp .9s .1s both;
+}
+.hero-title{
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(3.2rem,8vw,6rem);font-weight:300;line-height:1.05;
+  color:var(--brown);margin-bottom:14px;animation:fadeUp .9s .2s both;
+}
+.hero-title em{font-style:italic;color:var(--blush-deep);}
+.hero-tagline{
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(1.1rem,2.5vw,1.6rem);font-style:italic;
+  color:var(--text-light);margin-bottom:16px;animation:fadeUp .9s .3s both;
+}
+.hero-desc{
+  font-size:.93rem;font-weight:300;color:var(--text-light);line-height:1.85;
+  max-width:460px;margin:0 auto 36px;animation:fadeUp .9s .4s both;
+}
+.hero-btns{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;animation:fadeUp .9s .5s both;}
+.btn-wa{
+  background:linear-gradient(135deg,#25d366,#128c7e);
+  color:white;padding:15px 36px;border-radius:100px;
+  text-decoration:none;font-size:.8rem;letter-spacing:1.5px;text-transform:uppercase;
+  font-weight:500;transition:all .3s;box-shadow:0 8px 28px rgba(37,211,102,.35);
+  display:inline-flex;align-items:center;gap:9px;
+}
+.btn-wa:hover{transform:translateY(-3px);box-shadow:0 14px 36px rgba(37,211,102,.45);}
+.btn-outline{
+  background:transparent;color:var(--brown);padding:15px 36px;
+  border-radius:100px;text-decoration:none;font-size:.8rem;
+  letter-spacing:1.5px;text-transform:uppercase;font-weight:500;
+  border:1.5px solid var(--beige-deep);transition:all .3s;
+}
+.btn-outline:hover{background:var(--beige);border-color:var(--brown);transform:translateY(-3px);}
+
+/* ── SECTION BASE ── */
+section{padding:90px 48px;}
+.section-tag{
+  font-size:.7rem;letter-spacing:3px;text-transform:uppercase;
+  color:var(--sage-deep);font-weight:500;margin-bottom:12px;display:block;
+}
+.section-title{
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(2rem,4.5vw,3.2rem);font-weight:300;color:var(--brown);line-height:1.15;
+  margin-bottom:18px;
+}
+.section-title em{font-style:italic;color:var(--blush-deep);}
+.sdiv{
+  width:48px;height:2px;
+  background:linear-gradient(to right,var(--blush),var(--sage));
+  border-radius:2px;margin:0 auto 36px;
+}
+.sdiv.left{margin:0 0 32px;}
+
+/* ── PRODUCTS ── */
+.products{background:var(--cream);}
+.products-inner{max-width:1200px;margin:0 auto;}
+.products-header{text-align:center;margin-bottom:52px;}
+
+/* Category tabs */
+.cat-tabs{
+  display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-bottom:48px;
+}
+.cat-tab{
+  padding:10px 24px;border-radius:100px;border:1.5px solid var(--beige-deep);
+  background:transparent;cursor:pointer;font-family:'Jost',sans-serif;
+  font-size:.75rem;letter-spacing:1.5px;text-transform:uppercase;
+  color:var(--text);transition:all .3s;font-weight:500;
+}
+.cat-tab.active,
+.cat-tab:hover{
+  background:var(--blush);border-color:var(--blush-deep);color:var(--brown);
+  box-shadow:0 4px 16px rgba(232,160,176,.3);
+}
+
+/* Category section */
+.cat-section{display:none;}
+.cat-section.active{display:block;}
+.cat-header{
+  display:flex;align-items:center;gap:16px;margin-bottom:36px;
+  padding-bottom:20px;border-bottom:1px solid var(--beige);
+}
+.cat-emoji{font-size:2.2rem;}
+.cat-name{
+  font-family:'Cormorant Garamond',serif;
+  font-size:2rem;font-weight:400;color:var(--brown);
+}
+.cat-desc{font-size:.85rem;color:var(--text-light);font-weight:300;}
+
+/* Product grid */
+.prod-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:24px;}
+
+/* Product card */
+.prod-card{
+  background:var(--white);border-radius:20px;overflow:hidden;
+  border:1px solid rgba(232,221,208,.6);transition:all .35s ease;
+  display:flex;flex-direction:column;
+}
+.prod-card:hover{transform:translateY(-8px);box-shadow:0 24px 60px rgba(138,111,94,.13);border-color:var(--blush);}
+
+/* Product image area */
+.prod-img-wrap{
+  position:relative;height:220px;overflow:hidden;
+  background:linear-gradient(135deg,var(--cream),var(--beige));
+  cursor:pointer;
+}
+.prod-img-wrap img{width:100%;height:100%;object-fit:cover;transition:transform .4s;}
+.prod-card:hover .prod-img-wrap img{transform:scale(1.06);}
+.prod-img-placeholder{
+  width:100%;height:100%;display:flex;flex-direction:column;
+  align-items:center;justify-content:center;gap:10px;
+}
+.prod-img-placeholder .big-emoji{font-size:4rem;}
+.prod-img-placeholder .upload-text{
+  font-size:.68rem;letter-spacing:1.5px;text-transform:uppercase;
+  color:var(--text-light);
+}
+.img-upload-btn{
+  position:absolute;bottom:12px;right:12px;
+  background:rgba(255,253,251,.9);border:1px solid var(--beige-deep);
+  border-radius:100px;padding:7px 16px;cursor:pointer;
+  font-size:.68rem;letter-spacing:1px;text-transform:uppercase;
+  color:var(--brown);font-weight:500;font-family:'Jost',sans-serif;
+  display:flex;align-items:center;gap:6px;transition:all .25s;
+  backdrop-filter:blur(8px);
+}
+.img-upload-btn:hover{background:var(--blush);border-color:var(--blush-deep);}
+.prod-badge{
+  position:absolute;top:14px;left:14px;
+  background:var(--blush-deep);color:white;
+  padding:5px 14px;border-radius:100px;
+  font-size:.65rem;letter-spacing:1.5px;text-transform:uppercase;font-weight:500;
+}
+
+/* Product info */
+.prod-info{padding:22px;display:flex;flex-direction:column;gap:10px;flex:1;}
+.prod-name{
+  font-family:'Cormorant Garamond',serif;
+  font-size:1.25rem;font-weight:500;color:var(--brown);
+}
+.prod-desc-text{
+  font-size:.82rem;color:var(--text-light);line-height:1.75;font-weight:300;flex:1;
+}
+.prod-price{
+  font-family:'Cormorant Garamond',serif;
+  font-size:1.5rem;font-weight:600;color:var(--brown);
+  display:flex;align-items:baseline;gap:6px;
+}
+.prod-price span{font-size:.78rem;color:var(--text-light);font-family:'Jost',sans-serif;font-weight:300;}
+.prod-order-btn{
+  display:flex;align-items:center;justify-content:center;gap:9px;
+  background:linear-gradient(135deg,#25d366,#128c7e);
+  color:white;padding:13px 20px;border-radius:12px;
+  text-decoration:none;font-size:.75rem;letter-spacing:1.5px;text-transform:uppercase;
+  font-weight:500;transition:all .3s;margin-top:4px;
+  box-shadow:0 6px 20px rgba(37,211,102,.25);
+}
+.prod-order-btn:hover{transform:translateY(-2px);box-shadow:0 10px 28px rgba(37,211,102,.4);}
+
+/* Add product card */
+.add-prod-card{
+  background:rgba(253,248,242,.6);border:2px dashed var(--beige-deep);
+  border-radius:20px;display:flex;flex-direction:column;
+  align-items:center;justify-content:center;gap:14px;
+  padding:48px 24px;cursor:pointer;transition:all .3s;min-height:300px;
+}
+.add-prod-card:hover{border-color:var(--blush-deep);background:rgba(242,196,206,.08);}
+.add-icon{
+  width:56px;height:56px;background:var(--beige);border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  font-size:1.6rem;transition:transform .3s;
+}
+.add-prod-card:hover .add-icon{transform:scale(1.1);}
+.add-label{
+  font-family:'Cormorant Garamond',serif;font-size:1.1rem;color:var(--brown);
+}
+.add-sub{font-size:.75rem;color:var(--text-light);}
+
+/* ── PRODUCT MODAL ── */
+.modal-overlay{
+  display:none;position:fixed;inset:0;z-index:500;
+  background:rgba(90,74,66,.45);backdrop-filter:blur(8px);
+  align-items:center;justify-content:center;padding:20px;
+}
+.modal-overlay.open{display:flex;}
+.modal{
+  background:var(--white);border-radius:24px;width:100%;max-width:540px;
+  padding:36px;position:relative;max-height:90vh;overflow-y:auto;
+  animation:modalIn .3s ease;
+}
+@keyframes modalIn{from{opacity:0;transform:scale(.94) translateY(20px)}to{opacity:1;transform:scale(1) translateY(0)}}
+.modal-close{
+  position:absolute;top:16px;right:16px;
+  width:36px;height:36px;border-radius:50%;
+  background:var(--beige);border:none;cursor:pointer;
+  font-size:1.1rem;display:flex;align-items:center;justify-content:center;
+  color:var(--brown);transition:background .2s;
+}
+.modal-close:hover{background:var(--blush);}
+.modal-title{
+  font-family:'Cormorant Garamond',serif;
+  font-size:1.6rem;font-weight:500;color:var(--brown);margin-bottom:24px;
+}
+.form-group{margin-bottom:18px;}
+.form-label{
+  display:block;font-size:.72rem;letter-spacing:1.5px;text-transform:uppercase;
+  color:var(--text-light);margin-bottom:8px;font-weight:500;
+}
+.form-input,.form-textarea,.form-select{
+  width:100%;padding:12px 16px;
+  border:1.5px solid var(--beige-deep);border-radius:12px;
+  background:var(--cream);color:var(--text);
+  font-family:'Jost',sans-serif;font-size:.88rem;
+  transition:border-color .25s;outline:none;
+}
+.form-input:focus,.form-textarea:focus,.form-select:focus{border-color:var(--blush-deep);}
+.form-textarea{resize:vertical;min-height:80px;}
+.modal-img-preview{
+  width:100%;height:160px;border-radius:12px;
+  border:2px dashed var(--beige-deep);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:10px;cursor:pointer;transition:border-color .25s;overflow:hidden;
+  background:var(--cream);
+}
+.modal-img-preview:hover{border-color:var(--blush-deep);}
+.modal-img-preview img{width:100%;height:100%;object-fit:cover;}
+.modal-img-preview .preview-hint{font-size:.8rem;color:var(--text-light);}
+.modal-img-preview .preview-icon{font-size:2rem;}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+.btn-save{
+  width:100%;padding:15px;border-radius:12px;
+  background:linear-gradient(135deg,var(--blush-deep),#d4829a);
+  color:white;border:none;cursor:pointer;
+  font-family:'Jost',sans-serif;font-size:.8rem;
+  letter-spacing:1.5px;text-transform:uppercase;font-weight:500;
+  transition:all .3s;box-shadow:0 8px 24px rgba(232,160,176,.35);
+}
+.btn-save:hover{transform:translateY(-2px);box-shadow:0 14px 32px rgba(232,160,176,.45);}
+
+/* ── WHY / ABOUT / CONTACT (same as before, compact) ── */
+.why{background:linear-gradient(135deg,#fdf0f4 0%,#f0f5ed 100%);}
+.why-inner{max-width:1100px;margin:0 auto;}
+.why-header{text-align:center;margin-bottom:56px;}
+.why-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;}
+.why-card{
+  background:rgba(255,253,251,.85);border-radius:20px;padding:36px 24px;
+  text-align:center;border:1px solid rgba(242,196,206,.25);transition:all .3s;
+}
+.why-card:hover{transform:translateY(-6px);box-shadow:0 20px 50px rgba(138,111,94,.1);}
+.why-icon{
+  width:64px;height:64px;border-radius:18px;margin:0 auto 20px;
+  background:linear-gradient(135deg,var(--blush),rgba(184,201,176,.4));
+  display:flex;align-items:center;justify-content:center;font-size:1.7rem;
+}
+.why-title{font-family:'Cormorant Garamond',serif;font-size:1.15rem;font-weight:500;color:var(--brown);margin-bottom:10px;}
+.why-desc{font-size:.82rem;color:var(--text-light);line-height:1.75;font-weight:300;}
+
+/* ── REVIEWS ── */
+.reviews{background:var(--cream);}
+.reviews-inner{max-width:1100px;margin:0 auto;}
+.reviews-header{text-align:center;margin-bottom:52px;}
+.reviews-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;}
+.review-card{
+  background:var(--white);border-radius:20px;padding:32px;
+  border:1px solid rgba(232,221,208,.5);transition:all .3s;
+}
+.review-card:hover{transform:translateY(-5px);box-shadow:0 20px 50px rgba(138,111,94,.1);}
+.rq{font-family:'Cormorant Garamond',serif;font-size:3.5rem;line-height:1;color:var(--blush);margin-bottom:4px;}
+.rt{font-family:'Cormorant Garamond',serif;font-size:1.05rem;font-style:italic;line-height:1.75;color:var(--text);margin-bottom:18px;}
+.rs{color:#e8a050;font-size:.8rem;letter-spacing:2px;margin-bottom:14px;}
+.ra{display:flex;align-items:center;gap:12px;}
+.rav{
+  width:40px;height:40px;border-radius:50%;
+  background:linear-gradient(135deg,var(--blush),var(--sage));
+  display:flex;align-items:center;justify-content:center;font-size:1.1rem;
+}
+.ran{font-weight:500;color:var(--brown);font-size:.85rem;}
+.ral{font-size:.72rem;color:var(--text-light);}
+
+/* ── FAQ ── */
+.faq{background:var(--white);}
+.faq-inner{max-width:720px;margin:0 auto;text-align:center;}
+.faq-header{margin-bottom:48px;}
+.faq-list{text-align:left;}
+.faq-item{border-bottom:1px solid var(--beige);}
+.faq-q{
+  width:100%;background:none;border:none;cursor:pointer;
+  padding:22px 0;display:flex;justify-content:space-between;align-items:center;
+  font-family:'Cormorant Garamond',serif;font-size:1.1rem;color:var(--brown);
+  text-align:left;transition:color .3s;
+}
+.faq-q:hover{color:var(--blush-deep);}
+.faq-ic{
+  width:26px;height:26px;min-width:26px;border-radius:50%;
+  background:var(--beige);display:flex;align-items:center;justify-content:center;
+  font-size:1rem;transition:all .3s;color:var(--brown);
+}
+.faq-item.open .faq-ic{background:var(--blush);transform:rotate(45deg);}
+.faq-a{
+  max-height:0;overflow:hidden;transition:all .4s;
+  font-size:.88rem;color:var(--text-light);line-height:1.85;font-weight:300;
+}
+.faq-item.open .faq-a{max-height:180px;padding-bottom:18px;}
+
+/* ── CONTACT ── */
+.contact{background:linear-gradient(160deg,#fdf0f4 0%,#f0f5ed 60%,#fdf8f2 100%);}
+.contact-inner{max-width:860px;margin:0 auto;text-align:center;}
+.contact-header{margin-bottom:52px;}
+.contact-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-bottom:48px;}
+.contact-card{
+  background:rgba(255,253,251,.8);border-radius:20px;padding:36px 24px;
+  border:1px solid rgba(232,221,208,.5);text-decoration:none;
+  transition:all .3s;display:block;
+}
+.contact-card:hover{transform:translateY(-8px);box-shadow:0 20px 50px rgba(138,111,94,.12);border-color:var(--blush);}
+.cc-icon{
+  width:60px;height:60px;border-radius:18px;margin:0 auto 18px;
+  display:flex;align-items:center;justify-content:center;font-size:1.7rem;
+}
+.ic-ig{background:linear-gradient(135deg,#fce8ed,#f8e0f0);}
+.ic-wa{background:linear-gradient(135deg,#e8f5e9,#d0eedc);}
+.ic-em{background:linear-gradient(135deg,#fdf5e8,#fae8d0);}
+.cc-title{font-family:'Cormorant Garamond',serif;font-size:1.15rem;font-weight:500;color:var(--brown);margin-bottom:6px;}
+.cc-handle{font-size:.8rem;color:var(--text-light);}
+
+/* ── FOOTER ── */
+footer{background:var(--brown);color:rgba(255,253,251,.7);padding:44px;text-align:center;}
+.foot-logo{font-family:'Dancing Script',cursive;font-size:2rem;color:white;margin-bottom:10px;}
+.foot-tag{font-size:.72rem;letter-spacing:2px;text-transform:uppercase;opacity:.55;margin-bottom:24px;}
+.foot-links{display:flex;gap:24px;justify-content:center;list-style:none;margin-bottom:28px;}
+.foot-links a{font-size:.72rem;letter-spacing:1.5px;text-transform:uppercase;color:rgba(255,253,251,.55);text-decoration:none;transition:color .3s;}
+.foot-links a:hover{color:var(--blush);}
+.foot-copy{font-size:.72rem;opacity:.4;}
+.foot-heart{color:var(--blush);}
+
+/* ── REVEAL ── */
+.reveal{opacity:0;transform:translateY(28px);transition:all .7s cubic-bezier(.25,.46,.45,.94);}
+.reveal.visible{opacity:1;transform:translateY(0);}
+.rd1{transition-delay:.1s;}.rd2{transition-delay:.2s;}.rd3{transition-delay:.3s;}.rd4{transition-delay:.4s;}
+
+/* ── RESPONSIVE ── */
+@media(max-width:960px){
+  nav{padding:14px 20px;}
+  .nav-links{display:none;}
+  .hamburger{display:flex;}
+  section{padding:64px 20px;}
+  .why-grid{grid-template-columns:repeat(2,1fr);}
+  .reviews-grid{grid-template-columns:1fr;}
+  .contact-grid{grid-template-columns:1fr;}
+  .hero{padding:100px 20px 64px;}
+  .prod-grid{grid-template-columns:repeat(auto-fill,minmax(240px,1fr));}
+}
+@media(max-width:500px){
+  .why-grid{grid-template-columns:1fr;}
+  .form-row{grid-template-columns:1fr;}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="navbar">
+  <a class="nav-brand" href="#home">
+    <div class="logo-wrap">
+      <div class="nav-logo-img" id="navLogoImg" onclick="triggerLogoUpload()" title="Click to upload logo">
+        🧶
+      </div>
+      <div class="logo-upload-hint" onclick="triggerLogoUpload()" title="Upload logo">✎</div>
+    </div>
+    <span class="nav-logo-text">Looms of Love</span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#products">Products</a></li>
+    <li><a href="#why">Why Us</a></li>
+    <li><a href="#reviews">Reviews</a></li>
+    <li><a href="#faq">FAQ</a></li>
+    <li><a href="https://wa.me/91XXXXXXXXXX?text=Hello!%20I%20want%20to%20order%20from%20Looms%20of%20Love%20🧶" target="_blank" class="nav-wa">💬 WhatsApp</a></li>
+  </ul>
+  <div class="hamburger" onclick="toggleMenu()"><span></span><span></span><span></span></div>
+</nav>
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#products" onclick="closeMenu()">Products</a>
+  <a href="#why" onclick="closeMenu()">Why Us</a>
+  <a href="#reviews" onclick="closeMenu()">Reviews</a>
+  <a href="#faq" onclick="closeMenu()">FAQ</a>
+  <a href="#contact" onclick="closeMenu()">Contact</a>
+</div>
+
+<!-- Hidden logo file input -->
+<input type="file" id="logoFileInput" accept="image/*" style="display:none" onchange="handleLogoUpload(event)">
+
+<!-- ─── HERO ─── -->
+<section class="hero" id="home">
+  <div class="hero-bg"></div>
+  <div class="florets">
+    <span class="floret">🌸</span><span class="floret">🧶</span>
+    <span class="floret">🌿</span><span class="floret">🌼</span>
+    <span class="floret">✿</span><span class="floret">🌺</span>
+  </div>
+  <div class="hero-content">
+    <div class="hero-logo-wrap" id="heroLogoWrap" onclick="triggerLogoUpload()" title="Click to upload your logo">
+      <span id="heroLogoEmoji">🧶</span>
+      <div class="upload-overlay">
+        <span style="font-size:1.4rem">📷</span>
+        Upload Logo
+      </div>
+    </div>
+    <div class="hero-tag">✦ Handmade with Heart ✦</div>
+    <h1 class="hero-title">Looms of <em>Love</em></h1>
+    <p class="hero-tagline">Every thread tells a story</p>
+    <p class="hero-desc">Handmade crochet creations crafted with love and care — unique gifts and accessories made just for you.</p>
+    <div class="hero-btns">
+      <a href="https://wa.me/91XXXXXXXXXX?text=Hello!%20I%20would%20like%20to%20place%20an%20order%20from%20Looms%20of%20Love%20🧶" target="_blank" class="btn-wa">💬 Order on WhatsApp</a>
+      <a href="#products" class="btn-outline">Browse Products</a>
+    </div>
+  </div>
+</section>
+
+<!-- ─── PRODUCTS ─── -->
+<section class="products" id="products">
+  <div class="products-inner">
+    <div class="products-header">
+      <span class="section-tag reveal">Our Creations</span>
+      <h2 class="section-title reveal rd1">Handcrafted <em>treasures</em> for every occasion</h2>
+      <div class="sdiv reveal rd2"></div>
+      <p style="font-size:.9rem;color:var(--text-light);font-weight:300;max-width:500px;margin:0 auto;" class="reveal rd3">Each piece is made by hand with premium yarn and real love. Browse by category below.</p>
+    </div>
+
+    <!-- Category Tabs -->
+    <div class="cat-tabs" id="catTabs">
+      <button class="cat-tab active" onclick="switchCat('bouquets',this)">💐 Bouquets</button>
+      <button class="cat-tab" onclick="switchCat('hair',this)">🎀 Hair Accessories</button>
+      <button class="cat-tab" onclick="switchCat('keychains',this)">🔑 Keychains</button>
+      <button class="cat-tab" onclick="switchCat('pouches',this)">👜 Pouches</button>
+      <button class="cat-tab" onclick="switchCat('custom',this)">🎨 Custom Gifts</button>
+    </div>
+
+    <!-- ── BOUQUETS ── -->
+    <div class="cat-section active" id="cat-bouquets">
+      <div class="cat-header">
+        <span class="cat-emoji">💐</span>
+        <div>
+          <div class="cat-name">Crochet Bouquets</div>
+          <div class="cat-desc">Everlasting blooms that never wilt — perfect for gifting & décor</div>
+        </div>
+      </div>
+      <div class="prod-grid" id="grid-bouquets">
+        <!-- Sample product -->
+        <div class="prod-card">
+          <div class="prod-img-wrap">
+            <div class="prod-img-placeholder"><span class="big-emoji">🌸</span><span class="upload-text">Tap to add photo</span></div>
+            <div class="prod-badge">Bestseller</div>
+            <button class="img-upload-btn" onclick="openImgUpload(this)">📷 Add Photo</button>
+          </div>
+          <div class="prod-info">
+            <div class="prod-name">Rose Crochet Bouquet</div>
+            <div class="prod-desc-text">A stunning hand-tied bouquet of crochet roses in soft pastel shades. Perfect for birthdays, anniversaries, or as a forever keepsake.</div>
+            <div class="prod-price">₹599 <span>onwards</span></div>
+            <a href="https://wa.me/91XXXXXXXXXX?text=Hi!%20I%20want%20to%20order%20the%20Rose%20Crochet%20Bouquet%20from%20Looms%20of%20Love%20🌸" target="_blank" class="prod-order-btn">💬 Order on WhatsApp</a>
+          </div>
+        </div>
+        <div class="prod-card">
+          <div class="prod-img-wrap">
+            <div class="prod-img-placeholder"><span class="big-emoji">🌼</span><span class="upload-text">Tap to add photo</span></div>
+            <button class="img-upload-btn" onclick="openImgUpload(this)">📷 Add Photo</button>
+          </div>
+          <div class="prod-info">
+            <div class="prod-name">Sunflower Bouquet</div>
+            <div class="prod-desc-text">Cheerful crochet sunflowers bunched together beautifully. Bright, happy, and handmade — a gift that truly lasts forever.</div>
+            <div class="prod-price">₹649 <span>onwards</span></div>
+            <a href="https://wa.me/91XXXXXXXXXX?text=Hi!%20I%20want%20to%20order%20the%20Sunflower%20Bouquet%20from%20Looms%20of%20Love%20🌼" target="_blank" class="prod-order-btn">💬 Order on WhatsApp</a>
+          </div>
+        </div>
+        <!-- Add product -->
+        <div class="add-prod-card" onclick="openAddModal('bouquets')">
+          <div class="add-icon">+</div>
+          <div class="add-label">Add New Product</div>
+          <div class="add-sub">Click to add bouquet</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── HAIR ACCESSORIES ── -->
+    <div class="cat-section" id="cat-hair">
+      <div class="cat-header">
+        <span class="cat-emoji">🎀</span>
+        <div>
+          <div class="cat-name">Hair Accessories</div>
+          <div class="cat-desc">Delicate scrunchies, floral clips & headbands — soft & whimsical</div>
+        </div>
+      </div>
+      <div class="prod-grid" id="grid-hair">
+        <div class="prod-card">
+          <div class="prod-img-wrap">
+            <div class="prod-img-placeholder"><span class="big-emoji">🎀</span><span class="upload-text">Tap to add photo</span></div>
+            <div class="prod-badge">New</div>
+            <button class="img-upload-btn" onclick="openImgUpload(this)">📷 Add Photo</button>
+          </div>
+          <div class="prod-info">
+            <div class="prod-name">Floral Scrunchie Set</div>
+            <div class="prod-desc-text">Set of 3 handmade crochet scrunchies with cute floral details. Soft on hair, adorable on the wrist.</div>
+            <div class="prod-price">₹199 <span>/ set of 3</span></div>
+            <a href="https://wa.me/91XXXXXXXXXX?text=Hi!%20I%20want%20to%20order%20the%20Floral%20Scrunchie%20Set%20from%20Looms%20of%20Love%20🎀" target="_blank" class="prod-order-btn">💬 Order on WhatsApp</a>
+          </div>
+        </div>
+        <div class="prod-card">
+          <div class="prod-img-wrap">
+            <div class="prod-img-placeholder"><span class="big-emoji">🌸</span><span class="upload-text">Tap to add photo</span></div>
+            <button class="img-upload-btn" onclick="openImgUpload(this)">📷 Add Photo</button>
+          </div>
+          <div class="prod-info">
+            <div class="prod-name">Crochet Hair Clip</div>
+            <div class="prod-desc-text">Mini floral crochet clips — perfect to add a handmade touch to any hairstyle. Available in multiple colors.</div>
+            <div class="prod-price">₹99 <span>/ piece</span></div>
+            <a href="https://wa.me/91XXXXXXXXXX?text=Hi!%20I%20want%20to%20order%20Crochet%20Hair%20Clips%20from%20Looms%20of%20Love%20🌸" target="_blank" class="prod-order-btn">💬 Order on WhatsApp</a>
+          </div>
+        </div>
+        <div class="add-prod-card" onclick="openAddModal('hair')">
+          <div class="add-icon">+</div>
+          <div class="add-label">Add New Product</div>
+          <div class="add-sub">Click to add hair accessory</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── KEYCHAINS ── -->
+    <div class="cat-section" id="cat-keychains">
+      <div class="cat-header">
+        <span class="cat-emoji">🔑</span>
+        <div>
+          <div class="cat-name">Keychains</div>
+          <div class="cat-desc">Adorable mini crochet charms — carry a little joy everywhere</div>
+        </div>
+      </div>
+      <div class="prod-grid" id="grid-keychains">
+        <div class="prod-card">
+          <div class="prod-img-wrap">
+            <div class="prod-img-placeholder"><span class="big-emoji">🍓</span><span class="upload-text">Tap to add photo</span></div>
+            <div class="prod-badge">Fan Fave</div>
+            <button class="img-upload-btn" onclick="openImgUpload(this)">📷 Add Photo</button>
+          </div>
+          <div class="prod-info">
+            <div class="prod-name">Strawberry Keychain</div>
+            <div class="prod-desc-text">The cutest tiny crochet strawberry on a keychain! Soft, squishy, and guaranteed to get compliments everywhere.</div>
+            <div class="prod-price">₹149 <span>/ piece</span></div>
+            <a href="https://wa.me/91XXXXXXXXXX?text=Hi!%20I%20want%20to%20order%20the%20Strawberry%20Keychain%20from%20Looms%20of%20Love%20🍓" target="_blank" class="prod-order-btn">💬 Order on WhatsApp</a>
+          </div>
+        </div>
+        <div class="prod-card">
+          <div class="prod-img-wrap">
+            <div class="prod-img-placeholder"><span class="big-emoji">🐻</span><span class="upload-text">Tap to add photo</span></div>
+            <button class="img-upload-btn" onclick="openImgUpload(this)">📷 Add Photo</button>
+          </div>
+          <div class="prod-info">
+            <div class="prod-name">Teddy Bear Keychain</div>
+            <div class="prod-desc-text">A tiny crochet teddy bear with a little bow — irresistibly sweet and perfect as gifts or bag charms.</div>
+            <div class="prod-price">₹179 <span>/ piece</span></div>
+            <a href="https://wa.me/91XXXXXXXXXX?text=Hi!%20I%20want%20to%20order%20the%20Teddy%20Bear%20Keychain%20from%20Looms%20of%20Love%20🐻" target="_blank" class="prod-order-btn">💬 Order on WhatsApp</a>
+          </div>
+        </div>
+        <div class="add-prod-card" onclick="openAddModal('keychains')">
+          <div class="add-icon">+</div>
+          <div class="add-label">Add New Product</div>
+          <div class="add-sub">Click to add keychain</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── POUCHES ── -->
+    <div class="cat-section" id="cat-pouches">
+      <div class="cat-header">
+        <span class="cat-emoji">👜</span>
+        <div>
+          <div class="cat-name">Pouches</div>
+          <div class="cat-desc">Charming mini pouches & coin purses — functional & handmade</div>
+        </div>
+      </div>
+      <div class="prod-grid" id="grid-pouches">
+        <div class="prod-card">
+          <div class="prod-img-wrap">
+            <div class="prod-img-placeholder"><span class="big-emoji">👜</span><span class="upload-text">Tap to add photo</span></div>
+            <button class="img-upload-btn" onclick="openImgUpload(this)">📷 Add Photo</button>
+          </div>
+          <div class="prod-info">
+            <div class="prod-name">Mini Coin Pouch</div>
+            <div class="prod-desc-text">A sweet little crochet coin pouch with a zipper. Compact, sturdy, and perfect for coins, earrings, or tiny treasures.</div>
+            <div class="prod-price">₹249 <span>/ piece</span></div>
+            <a href="https://wa.me/91XXXXXXXXXX?text=Hi!%20I%20want%20to%20order%20the%20Mini%20Coin%20Pouch%20from%20Looms%20of%20Love%20👜" target="_blank" class="prod-order-btn">💬 Order on WhatsApp</a>
+          </div>
+        </div>
+        <div class="add-prod-card" onclick="openAddModal('pouches')">
+          <div class="add-icon">+</div>
+          <div class="add-label">Add New Product</div>
+          <div class="add-sub">Click to add pouch</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── CUSTOM GIFTS ── -->
+    <div class="cat-section" id="cat-custom">
+      <div class="cat-header">
+        <span class="cat-emoji">🎨</span>
+        <div>
+          <div class="cat-name">Custom Crochet Gifts</div>
+          <div class="cat-desc">Fully personalized — your colors, your design, your story</div>
+        </div>
+      </div>
+      <div class="prod-grid" id="grid-custom">
+        <div class="prod-card">
+          <div class="prod-img-wrap">
+            <div class="prod-img-placeholder"><span class="big-emoji">🎁</span><span class="upload-text">Tap to add photo</span></div>
+            <div class="prod-badge">Popular</div>
+            <button class="img-upload-btn" onclick="openImgUpload(this)">📷 Add Photo</button>
+          </div>
+          <div class="prod-info">
+            <div class="prod-name">Custom Gift Hamper</div>
+            <div class="prod-desc-text">A curated set of crochet pieces in your chosen colors and theme — beautifully packaged and ready to gift. Tell us your vision!</div>
+            <div class="prod-price">₹799 <span>onwards</span></div>
+            <a href="https://wa.me/91XXXXXXXXXX?text=Hi!%20I%20want%20to%20order%20a%20Custom%20Gift%20Hamper%20from%20Looms%20of%20Love%20🎁%20Please%20help%20me%20design%20one!" target="_blank" class="prod-order-btn">💬 Order on WhatsApp</a>
+          </div>
+        </div>
+        <div class="add-prod-card" onclick="openAddModal('custom')">
+          <div class="add-icon">+</div>
+          <div class="add-label">Add New Product</div>
+          <div class="add-sub">Click to add custom gift</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ─── WHY CHOOSE US ─── -->
+<section class="why" id="why">
+  <div class="why-inner">
+    <div class="why-header">
+      <span class="section-tag reveal">Why Choose Us</span>
+      <h2 class="section-title reveal rd1">Made with <em>intention</em>, gifted with love</h2>
+      <div class="sdiv reveal rd2"></div>
+    </div>
+    <div class="why-grid">
+      <div class="why-card reveal"><div class="why-icon">🤍</div><div class="why-title">Handmade with Love</div><div class="why-desc">Each piece is hand-stitched by us personally — no factory lines, just genuine craft in every stitch.</div></div>
+      <div class="why-card reveal rd1"><div class="why-icon">🎨</div><div class="why-title">Custom Orders Available</div><div class="why-desc">Want specific colors or a unique design? We love bringing your vision to life — just reach out!</div></div>
+      <div class="why-card reveal rd2"><div class="why-icon">✨</div><div class="why-title">High Quality Materials</div><div class="why-desc">We use soft, premium-grade yarn that is gentle to touch, vibrant in color, and built to last.</div></div>
+      <div class="why-card reveal rd3"><div class="why-icon">🎁</div><div class="why-title">Perfect for Gifting</div><div class="why-desc">Thoughtfully made, beautifully packaged — the most heartfelt gifts for every occasion.</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── REVIEWS ─── -->
+<section class="reviews" id="reviews">
+  <div class="reviews-inner">
+    <div class="reviews-header">
+      <span class="section-tag reveal">Customer Love</span>
+      <h2 class="section-title reveal rd1">Words from our <em>beloved</em> customers</h2>
+      <div class="sdiv reveal rd2"></div>
+    </div>
+    <div class="reviews-grid">
+      <div class="review-card reveal"><div class="rq">"</div><div class="rt">The crochet bouquet was absolutely breathtaking — even more beautiful in person! My sister was in tears. Will definitely order again.</div><div class="rs">★★★★★</div><div class="ra"><div class="rav">👩</div><div><div class="ran">Priya Sharma</div><div class="ral">Delhi, India</div></div></div></div>
+      <div class="review-card reveal rd1"><div class="rq">"</div><div class="rt">Ordered a custom gift set for my best friend's birthday. Outstanding quality — you can feel the love in each piece. Packaging was so pretty too!</div><div class="rs">★★★★★</div><div class="ra"><div class="rav">🧕</div><div><div class="ran">Aisha Khan</div><div class="ral">Mumbai, India</div></div></div></div>
+      <div class="review-card reveal rd2"><div class="rq">"</div><div class="rt">The strawberry keychain is so adorable I can't stop looking at it! Perfect craftsmanship and arrived so quickly. Looms of Love is truly special.</div><div class="rs">★★★★★</div><div class="ra"><div class="rav">👧</div><div><div class="ran">Sneha Patel</div><div class="ral">Ahmedabad, India</div></div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── FAQ ─── -->
+<section class="faq" id="faq">
+  <div class="faq-inner">
+    <div class="faq-header">
+      <span class="section-tag reveal">FAQ</span>
+      <h2 class="section-title reveal rd1">Questions? We have <em>answers</em></h2>
+      <div class="sdiv reveal rd2"></div>
+    </div>
+    <div class="faq-list reveal">
+      <div class="faq-item"><button class="faq-q" onclick="toggleFaq(this)">How long does it take to complete an order?<span class="faq-ic">+</span></button><div class="faq-a">Most standard orders are completed in 3–7 working days. Custom or bulk orders may take 7–14 days. We'll confirm timelines before you place an order.</div></div>
+      <div class="faq-item"><button class="faq-q" onclick="toggleFaq(this)">Can I request specific colors?<span class="faq-ic">+</span></button><div class="faq-a">Absolutely! We love custom color requests. Share your preferred shades or send color references on WhatsApp and we'll match them as closely as possible.</div></div>
+      <div class="faq-item"><button class="faq-q" onclick="toggleFaq(this)">Do you offer gift packaging?<span class="faq-ic">+</span></button><div class="faq-a">Yes! All items come beautifully packaged with tissue paper and ribbon. We can also add a personalized handwritten message card for free.</div></div>
+      <div class="faq-item"><button class="faq-q" onclick="toggleFaq(this)">How do I place an order?<span class="faq-ic">+</span></button><div class="faq-a">Just click any "Order on WhatsApp" button or message us directly. Tell us what you'd like, your color preferences, and any customizations.</div></div>
+      <div class="faq-item"><button class="faq-q" onclick="toggleFaq(this)">Do you ship pan-India?<span class="faq-ic">+</span></button><div class="faq-a">Yes! We ship across India. Shipping charges and estimated delivery times are shared at order confirmation. Every item is packed securely.</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── CONTACT ─── -->
+<section class="contact" id="contact">
+  <div class="contact-inner">
+    <div class="contact-header">
+      <span class="section-tag reveal">Get in Touch</span>
+      <h2 class="section-title reveal rd1">Let's create something <em>beautiful</em> together</h2>
+      <div class="sdiv reveal rd2"></div>
+    </div>
+    <div class="contact-grid">
+      <a href="https://instagram.com/loomsoflove" target="_blank" class="contact-card reveal"><div class="cc-icon ic-ig">📸</div><div class="cc-title">Instagram</div><div class="cc-handle">@loomsoflove</div></a>
+      <a href="https://wa.me/91XXXXXXXXXX?text=Hello%20Looms%20of%20Love!" target="_blank" class="contact-card reveal rd1"><div class="cc-icon ic-wa">💬</div><div class="cc-title">WhatsApp</div><div class="cc-handle">+91 XXXXX XXXXX</div></a>
+      <a href="mailto:hello@loomsoflove.com" class="contact-card reveal rd2"><div class="cc-icon ic-em">✉️</div><div class="cc-title">Email</div><div class="cc-handle">hello@loomsoflove.com</div></a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="foot-logo">Looms of Love</div>
+  <p class="foot-tag">Every thread tells a story</p>
+  <ul class="foot-links">
+    <li><a href="#products">Products</a></li>
+    <li><a href="#why">Why Us</a></li>
+    <li><a href="#reviews">Reviews</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <p class="foot-copy">© 2024 Looms of Love · Crafted with <span class="foot-heart">♡</span></p>
+</footer>
+
+<!-- ─── ADD PRODUCT MODAL ─── -->
+<div class="modal-overlay" id="addModal">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal()">✕</button>
+    <div class="modal-title">Add New Product</div>
+    <div class="form-group">
+      <label class="form-label">Product Photo</label>
+      <div class="modal-img-preview" id="modalImgPreview" onclick="triggerModalImg()">
+        <span class="preview-icon">📷</span>
+        <span class="preview-hint">Click to upload product photo</span>
+      </div>
+      <input type="file" id="modalImgInput" accept="image/*" style="display:none" onchange="handleModalImg(event)">
+    </div>
+    <div class="form-group">
+      <label class="form-label">Product Name</label>
+      <input class="form-input" id="newProdName" placeholder="e.g. Pink Rose Bouquet" type="text">
+    </div>
+    <div class="form-group">
+      <label class="form-label">Description</label>
+      <textarea class="form-textarea" id="newProdDesc" placeholder="Describe the product — colors, size, occasion..."></textarea>
+    </div>
+    <div class="form-row">
+      <div class="form-group">
+        <label class="form-label">Price (₹)</label>
+        <input class="form-input" id="newProdPrice" placeholder="e.g. 599" type="number">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Price Label</label>
+        <input class="form-input" id="newProdPriceLabel" placeholder="e.g. onwards / piece" type="text">
+      </div>
+    </div>
+    <div class="form-group">
+      <label class="form-label">Badge (optional)</label>
+      <input class="form-input" id="newProdBadge" placeholder="e.g. Bestseller, New, Limited" type="text">
+    </div>
+    <button class="btn-save" onclick="saveNewProduct()">✦ Add to Website</button>
+  </div>
+</div>
+
+<!-- Hidden img upload for product cards -->
+<input type="file" id="cardImgInput" accept="image/*" style="display:none">
+
+<script>
+// ── STATE ──
+let currentCat = 'bouquets';
+let currentImgBtn = null;
+let modalImgData = null;
+const WA = 'https://wa.me/91XXXXXXXXXX';
+
+// ── NAV ──
+window.addEventListener('scroll',()=>{
+  document.getElementById('navbar').style.boxShadow = window.scrollY>40 ? '0 4px 28px rgba(138,111,94,.1)' : 'none';
+});
+function toggleMenu(){document.getElementById('mobileMenu').classList.toggle('open');}
+function closeMenu(){document.getElementById('mobileMenu').classList.remove('open');}
+
+// ── LOGO UPLOAD ──
+function triggerLogoUpload(){document.getElementById('logoFileInput').click();}
+function handleLogoUpload(e){
+  const f = e.target.files[0]; if(!f) return;
+  const reader = new FileReader();
+  reader.onload = ev => {
+    const src = ev.target.result;
+    // Nav logo
+    const navEl = document.getElementById('navLogoImg');
+    navEl.innerHTML = `<img src="${src}" alt="Logo">`;
+    // Hero logo
+    const heroEl = document.getElementById('heroLogoWrap');
+    document.getElementById('heroLogoEmoji').style.display = 'none';
+    const img = document.createElement('img');
+    img.src = src; img.style.cssText = 'width:100%;height:100%;object-fit:cover;border-radius:50%;';
+    heroEl.insertBefore(img, heroEl.firstChild);
+  };
+  reader.readAsDataURL(f);
+}
+
+// ── CATEGORY SWITCH ──
+function switchCat(cat, btn){
+  document.querySelectorAll('.cat-section').forEach(s=>s.classList.remove('active'));
+  document.querySelectorAll('.cat-tab').forEach(t=>t.classList.remove('active'));
+  document.getElementById('cat-'+cat).classList.add('active');
+  btn.classList.add('active');
+  currentCat = cat;
+}
+
+// ── PRODUCT IMAGE UPLOAD (on card) ──
+function openImgUpload(btn){
+  currentImgBtn = btn;
+  const inp = document.getElementById('cardImgInput');
+  inp.onchange = e => {
+    const f = e.target.files[0]; if(!f) return;
+    const reader = new FileReader();
+    reader.onload = ev => {
+      const wrap = btn.closest('.prod-img-wrap');
+      const placeholder = wrap.querySelector('.prod-img-placeholder');
+      if(placeholder) placeholder.remove();
+      let img = wrap.querySelector('img');
+      if(!img){img=document.createElement('img');img.style.cssText='width:100%;height:100%;object-fit:cover;';wrap.insertBefore(img,wrap.firstChild);}
+      img.src = ev.target.result;
+      btn.textContent = '🔄 Change Photo';
+    };
+    reader.readAsDataURL(f);
+    inp.value='';
+  };
+  inp.click();
+}
+
+// ── ADD PRODUCT MODAL ──
+function openAddModal(cat){
+  currentCat = cat;
+  document.getElementById('newProdName').value='';
+  document.getElementById('newProdDesc').value='';
+  document.getElementById('newProdPrice').value='';
+  document.getElementById('newProdPriceLabel').value='';
+  document.getElementById('newProdBadge').value='';
+  document.getElementById('modalImgPreview').innerHTML='<span class="preview-icon">📷</span><span class="preview-hint">Click to upload product photo</span>';
+  modalImgData=null;
+  document.getElementById('addModal').classList.add('open');
+}
+function closeModal(){document.getElementById('addModal').classList.remove('open');}
+document.getElementById('addModal').addEventListener('click',e=>{if(e.target===e.currentTarget)closeModal();});
+
+function triggerModalImg(){document.getElementById('modalImgInput').click();}
+function handleModalImg(e){
+  const f = e.target.files[0]; if(!f) return;
+  const reader = new FileReader();
+  reader.onload = ev => {
+    modalImgData = ev.target.result;
+    const prev = document.getElementById('modalImgPreview');
+    prev.innerHTML = `<img src="${modalImgData}" style="width:100%;height:100%;object-fit:cover;border-radius:10px;">`;
+  };
+  reader.readAsDataURL(f);
+}
+
+function saveNewProduct(){
+  const name = document.getElementById('newProdName').value.trim();
+  const desc = document.getElementById('newProdDesc').value.trim();
+  const price = document.getElementById('newProdPrice').value.trim();
+  const label = document.getElementById('newProdPriceLabel').value.trim() || 'piece';
+  const badge = document.getElementById('newProdBadge').value.trim();
+
+  if(!name){alert('Please enter a product name!'); return;}
+
+  const grid = document.getElementById('grid-'+currentCat);
+  const addCard = grid.querySelector('.add-prod-card');
+
+  const imgHtml = modalImgData
+    ? `<img src="${modalImgData}" style="width:100%;height:100%;object-fit:cover;">`
+    : `<div class="prod-img-placeholder"><span class="big-emoji">🛍️</span><span class="upload-text">Tap to add photo</span></div>`;
+
+  const badgeHtml = badge ? `<div class="prod-badge">${badge}</div>` : '';
+  const priceHtml = price ? `<div class="prod-price">₹${Number(price).toLocaleString('en-IN')} <span>/ ${label}</span></div>` : '';
+  const waText = encodeURIComponent(`Hi! I want to order the ${name} from Looms of Love 🧶`);
+
+  const card = document.createElement('div');
+  card.className = 'prod-card';
+  card.innerHTML = `
+    <div class="prod-img-wrap">
+      ${imgHtml}
+      ${badgeHtml}
+      <button class="img-upload-btn" onclick="openImgUpload(this)">📷 ${modalImgData?'Change':'Add'} Photo</button>
+    </div>
+    <div class="prod-info">
+      <div class="prod-name">${name}</div>
+      <div class="prod-desc-text">${desc||'Handmade with love and care.'}</div>
+      ${priceHtml}
+      <a href="${WA}?text=${waText}" target="_blank" class="prod-order-btn">💬 Order on WhatsApp</a>
+    </div>`;
+
+  grid.insertBefore(card, addCard);
+  closeModal();
+}
+
+// ── FAQ ──
+function toggleFaq(btn){
+  const item=btn.parentElement;
+  document.querySelectorAll('.faq-item').forEach(i=>{if(i!==item)i.classList.remove('open');});
+  item.classList.toggle('open');
+}
+
+// ── SCROLL REVEAL ──
+const obs = new IntersectionObserver(entries=>{
+  entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('visible');});
+},{threshold:.1});
+document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
+</script>
+</body>
+</html>
